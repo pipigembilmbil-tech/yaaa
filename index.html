@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Untuk Mama ❤️</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #ffd6e7, #fff0f6);
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .card {
+            background: white;
+            padding: 35px 25px;
+            border-radius: 30px;
+            width: 85%;
+            max-width: 500px;
+            max-height: 85vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            position: relative;
+            z-index: 2;
+        }
+
+        h1 {
+            color: #e84378;
+        }
+
+        p {
+            color: #555;
+            font-size: 18px;
+            line-height: 1.7;
+        }
+
+        button {
+            margin-top: 20px;
+            background: #ff4f8b;
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 30px;
+            font-size: 17px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            background: #ff2f76;
+        }
+
+        /* OPENING */
+
+        #opening {
+            display: block;
+        }
+
+        .sparkle {
+            font-size: 45px;
+            animation: sparkle 1.5s infinite;
+        }
+
+        #loadingText {
+            font-family: monospace;
+            color: #777;
+            min-height: 30px;
+        }
+
+        /* HADIAH */
+
+        #giftScreen {
+            display: none;
+        }
+
+        .gift {
+            font-size: 90px;
+            animation: bounce 1.5s infinite;
+        }
+
+        /* UCAPAN */
+
+        #message {
+            display: none;
+        }
+
+        .typing {
+            min-height: 30px;
+            margin-bottom: 20px;
+        }
+
+        /* PENUTUP */
+
+        #ending {
+            display: none;
+        }
+
+        .heart {
+            font-size: 70px;
+            animation: heartbeat 1s infinite;
+        }
+
+        /* ANIMASI */
+
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-15px);
+            }
+
+        }
+
+        @keyframes sparkle {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.2);
+            }
+
+        }
+
+        @keyframes heartbeat {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.15);
+            }
+
+        }
+
+        /* KONFETI */
+
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            top: -20px;
+            z-index: 10;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+
+            0% {
+                transform: translateY(0) rotate(0deg);
+            }
+
+            100% {
+                transform: translateY(110vh) rotate(720deg);
+            }
+
+        }
+
+        .catImage {
+            width: 220px;
+            max-width: 80%;
+            border-radius: 20px;
+            animation: catAppear 1.5s ease;
+        }
+
+        @keyframes catAppear {
+            from {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+
+        <!-- ================= OPENING ================= -->
+
+        <div id="opening">
+
+            <div class="sparkle">✨</div>
+
+            <h1>Sebuah pesan sedang menunggu...</h1>
+
+            <p id="loadingText"></p>
+
+            <button onclick="startGift()">
+                Mulai 💗
+            </button>
+
+        </div>
+
+
+        <!-- ================= HADIAH ================= -->
+
+        <div id="giftScreen">
+
+            <div class="gift">🎁</div>
+
+            <h1>Ada sesuatu untuk Mama...</h1>
+
+            <p>
+                Tapi Mama harus membukanya dulu.
+            </p>
+
+            <button onclick="openGift()">
+                Buka Hadiah 🎁
+            </button>
+
+        </div>
+
+
+        <!-- ================= UCAPAN ================= -->
+
+        <div id="message">
+
+            <h1 id="text1" class="typing"></h1>
+
+            <p id="text2" class="typing"></p>
+
+            <p id="text3" class="typing"></p>
+
+            <p id="text4" class="typing"></p>
+
+            <p id="text5" class="typing"></p>
+
+            <p id="text6" class="typing"></p>
+
+            <button id="lastButton" onclick="showEnding()" style="display:none;">
+                Ada satu lagi... 👀
+            </button>
+
+        </div>
+
+
+        <!-- ================= PENUTUP ================= -->
+
+        
+  <div id="ending">
+
+    <img src="kucing.jpeg" class="catImage">
+
+    <h1 id="endingTitle" class="typing"></h1>
+
+    <p id="endingText1" class="typing"></p>
+
+    <h2 id="madeForMama" class="typing"></h2>
+
+    <p id="fromMe" class="typing"></p>
+
+</div>
+
+    </div>
+
+
+    <script>
+
+        /* ================= OPENING ================= */
+
+        const loadingMessages = [
+            "Preparing something special...",
+            "Almost ready...",
+            "Loading surprise..."
+        ];
+
+        let loadingIndex = 0;
+
+        function loadingAnimation() {
+
+            if (loadingIndex < loadingMessages.length) {
+
+                document.getElementById("loadingText").innerHTML =
+                    loadingMessages[loadingIndex];
+
+                loadingIndex++;
+
+                setTimeout(loadingAnimation, 1200);
+
+            }
+
+        }
+
+        loadingAnimation();
+
+
+        /* ================= MULAI ================= */
+
+        function startGift() {
+
+            document.getElementById("opening").style.display = "none";
+
+            document.getElementById("giftScreen").style.display = "block";
+
+        }
+
+
+        /* ================= BUKA HADIAH ================= */
+
+        function openGift() {
+
+            document.getElementById("giftScreen").style.display = "none";
+
+            document.getElementById("message").style.display = "block";
+
+            createConfetti();
+
+            startTyping();
+
+        }
+
+
+        /* ================= EFEK KETIK ================= */
+
+        function typeText(element, text, speed, callback) {
+
+            let index = 0;
+
+            function typing() {
+
+                if (index < text.length) {
+
+                    element.innerHTML += text.charAt(index);
+
+                    index++;
+
+                    setTimeout(typing, speed);
+
+                }
+
+                else {
+
+                    if (callback) {
+
+                        setTimeout(callback, 700);
+
+                    }
+
+                }
+
+            }
+
+            typing();
+
+        }
+
+
+        /* ================= ISI UCAPAN ================= */
+
+        function startTyping() {
+
+            typeText(
+                document.getElementById("text1"),
+                "Selamat Ulang Tahun, Mama 🎂",
+                60,
+
+                function () {
+
+                    typeText(
+                        document.getElementById("text2"),
+
+                        "Selamat ulang tahun, Ma. Semoga Mama selalu sehat, panjang umur, dan selalu diberikan kebahagiaan.",
+
+                        40,
+
+                        function () {
+
+                            typeText(
+                                document.getElementById("text3"),
+
+                                "Terima kasih karena selama ini Mama selalu menjaga, merawat, dan menemani aku. Terima kasih juga untuk semua hal yang Mama lakukan setiap hari.",
+
+                                40,
+
+                                function () {
+
+                                    typeText(
+                                        document.getElementById("text4"),
+
+                                        "Aku mungkin belum bisa membalas semua yang sudah Mama berikan, tapi aku akan terus berusaha menjadi anak yang bisa membuat Mama bangga.",
+
+                                        40,
+
+                                        function () {
+
+                                            typeText(
+                                                document.getElementById("text5"),
+
+                                                "Semoga ke depannya Mama selalu diberikan kesehatan, dimudahkan dalam segala urusan, dan bisa menikmati banyak hal baik bersama keluarga.",
+
+                                                40,
+
+                                                function () {
+
+                                                    typeText(
+                                                        document.getElementById("text6"),
+
+                                                        "Sekali lagi, selamat ulang tahun, Mama. Semoga semua yang Mama inginkan bisa tercapai. Aku sayang Mama ❤️",
+
+                                                        40,
+
+                                                        function () {
+
+                                                            document.getElementById("lastButton").style.display = "inline-block";
+
+                                                        }
+                                                    );
+
+                                                }
+                                            );
+
+                                        }
+                                    );
+
+                                }
+                            );
+
+                        }
+                    );
+
+                }
+            );
+
+        }
+
+
+        /* ================= PENUTUP ================= */
+
+    function showEnding() {
+
+    document.getElementById("message").style.display = "none";
+    document.getElementById("ending").style.display = "block";
+
+    createConfetti();
+
+    typeText(
+        document.getElementById("endingTitle"),
+        "🎉 Surprise, Mama! 🎉",
+        60,
+        function() {
+
+            typeText(
+                document.getElementById("endingText1"),
+                "Selamat ulang tahun sekali lagi, Ma! 🎂🥳",
+                50,
+                function() {
+
+                    typeText(
+                        document.getElementById("madeForMama"),
+                        "💗 Website ini aku buat khusus untuk Mama 💗",
+                        50,
+                        function() {
+
+                            typeText(
+                                document.getElementById("fromMe"),
+                                "— dari aku ❤️ —",
+                                60
+                            );
+
+                        }
+                    );
+
+                }
+            );
+
+        }
+    );
+}
+
+        /* ================= KONFETI ================= */
+
+        function createConfetti() {
+
+            for (let i = 0; i < 120; i++) {
+
+                const confetti = document.createElement("div");
+
+                confetti.classList.add("confetti");
+
+                confetti.style.left =
+                    Math.random() * 100 + "vw";
+
+                confetti.style.animationDuration =
+                    (Math.random() * 3 + 2) + "s";
+
+                const colors = [
+                    "#ff4f8b",
+                    "#ffd166",
+                    "#06d6a0",
+                    "#4dabf7",
+                    "#c77dff"
+                ];
+
+                confetti.style.backgroundColor =
+                    colors[Math.floor(Math.random() * colors.length)];
+
+                document.body.appendChild(confetti);
+
+                setTimeout(function () {
+
+                    confetti.remove();
+
+                }, 5000);
+
+            }
+
+        }
+
+    </script>
+
+</body>
+
+</html>
+<img src="kucing.jpeg" class="catImage">
